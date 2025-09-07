@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Add Member</h1>
+    <form action="addrecord/" method="post">
+        {% csrf_token %}
+    <label for="sname">Student Name</label>
+    <input type="text" name="sname" id="sname"><br>
+    <label for="subject">Subject</label>
+    <input type="text" name="subject" id="subject"><br>
+    <label for="mark">Mark</label>
+    <input type="number" name="mark" id="mark" placeholder="Enter no between 0 and 100" max="100" min="0"><br>
+    <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

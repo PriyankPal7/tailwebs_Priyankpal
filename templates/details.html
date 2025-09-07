@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-color: #ebebeb;
+        }
+        button{
+            background-color: black;
+            color:white;
+        }
+        button a{color: white;
+            text-decoration: none;
+        }
+        nav{
+            display: flex;
+            height: 20vh;
+            width: 100%;
+            align-items: center;
+            justify-content: space-around;
+
+        }
+        table{ margin: auto;
+            width: 80%;
+            border: none;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th{
+            color: grey;
+        }
+        tr{border-bottom: 1px solid grey ;}
+    </style>
+</head>
+<body>
+    <nav>
+        <div><span style="color: red;">tailwebs.</span></div>
+        <div><a href="{% url 'logout' %}">Logout</a></div>
+    </nav>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th style="width: 50%;">Subject</th>
+            <th>Mark</th>
+            <th>Action</th>
+        </tr>
+        {% for i in mystudents %}
+        <tr>
+            <td>{{ i.sname|first|upper }}   {{ i.sname }}</td>
+            <td>{{ i.subject }}</td>
+            <td>{{ i.mark }}</td>
+            <td><a href="update/{{ i.id }}">Edit</a><a href="delete/{{ i.id }}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button><a href="add/">ADD</a></button>
+</body>
+</html>

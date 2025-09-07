@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Update Member</h1>
+    <form action="updaterecord/{{ mystudent.id }}" method="post">
+        {% csrf_token %}
+    Student Name: <br>
+    <input type="text" name="name" id="" value="{{ mystudent.sname }}"><br><br>
+    Subject: <br>
+    <input type="text" name="sub" id="" value="{{ mystudent.subject }}"><br><br>
+    Mark: <br>
+    <input type="number" name="num" id="" value="{{ mystudent.mark }}" max="100" min="0"><br><br>
+    <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Register</h1>
+    <form action="{% url 'signup' %}" method="POST" style="margin: auto;">
+        {% csrf_token %}
+    First Name: <input type="text" name="fn" id="" placeholder="Enter First Name"><br>
+    Last Name : <input type="text" name="ln" id="" placeholder="Enter Last Name"><br>
+    User Name : <input type="text" name="un" id="" placeholder="Enter User Name"><br>
+    Email: <input type="email" name="email" id="" placeholder="Enter Email"><br>
+    Password: <input type="password" name="pw1" id="" placeholder="Enter Password"><br>
+    Password: <input type="password" name="pw2" id="" placeholder="Enter Confirm Password"><br>
+    <input type="submit" value="Submit"><br>
+    </form>
+
+    <a href="{% url 'login' %}">Already have an account? Login</a>
+
+    {% if messages %}
+        {% for i in messages %}
+            {{ i }}
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>
